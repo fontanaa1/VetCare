@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123849" />
+  <meta name="description" content="VetCare — gestão inteligente e acolhedora para clínicas veterinárias." />
+  <title>VetCare | Gestão Veterinária</title>
+  <link rel="icon" type="image/svg+xml" href="/paw.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div id="auth-screen" class="auth-layout">
+    <section class="auth-brand">
+      <div class="brand-lockup"><span class="brand-mark"><i data-lucide="paw-print"></i></span><span>VetCare</span></div>
+      <div class="auth-message">
+        <span class="eyebrow">GESTÃO VETERINÁRIA</span>
+        <h1>Cuidado organizado.<br><em>Saúde em primeiro lugar.</em></h1>
+        <p>Uma forma simples e segura de cuidar dos tutores, dos pets e de cada atendimento.</p>
+      </div>
+      <div class="auth-foot">Tecnologia a serviço do cuidado animal.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand brand-lockup"><span class="brand-mark"><i data-lucide="paw-print"></i></span><span>VetCare</span></div>
+        <span class="eyebrow" id="auth-eyebrow">BEM-VINDA DE VOLTA</span>
+        <h2 id="auth-title">Acesse sua conta</h2>
+        <p class="muted" id="auth-subtitle">Entre para gerenciar sua clínica.</p>
+        <form id="auth-form">
+          <label id="name-wrap" class="field hidden">Nome completo<input id="auth-name" autocomplete="name" placeholder="Seu nome" /></label>
+          <label class="field">E-mail<input id="auth-email" type="email" autocomplete="email" placeholder="voce@email.com" required /></label>
+          <label class="field">Senha<input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required /></label>
+          <button class="btn btn-primary btn-wide" id="auth-submit" type="submit">Entrar na plataforma</button>
+        </form>
+        <p class="auth-switch"><span id="auth-switch-copy">Ainda não tem uma conta?</span> <button class="text-button" id="auth-switch" type="button">Criar conta</button></p>
+        <div class="notice" id="auth-message-box" role="status"></div>
+      </div>
+      <p class="auth-legal">Acesso protegido por autenticação do Supabase.</p>
+    </section>
+  </div>
+
+  <div id="app-screen" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="brand-lockup sidebar-brand"><span class="brand-mark"><i data-lucide="paw-print"></i></span><span>VetCare</span></div>
+      <div class="clinic-label">PAINEL DA CLÍNICA</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-page="dashboard"><i data-lucide="layout-dashboard"></i> Visão geral</button>
+        <button class="nav-link" data-page="tutors"><i data-lucide="users"></i> Tutores</button>
+        <button class="nav-link" data-page="pets"><i data-lucide="paw-print"></i> Pets</button>
+        <button class="nav-link" data-page="appointments"><i data-lucide="calendar-days"></i> Agendamentos</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span></span><div><strong>Dados protegidos</strong><small>Conexão segura</small></div></div>
+        <button id="logout-btn" class="logout-btn"><i data-lucide="log-out"></i> Sair da conta</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">VETCARE / <span id="breadcrumb">VISÃO GERAL</span></span><h1 id="page-title">Visão geral</h1></div>
+        <div class="user-chip"><span class="avatar" id="user-avatar">V</span><div><strong id="user-name">Usuário</strong><small id="user-email">email</small></div></div>
+      </header>
+      <section id="page-content" class="page-content"></section>
+      <footer class="app-footer">VetCare <span>•</span> Gestão veterinária com cuidado e segurança</footer>
+    </main>
+  </div>
+
+  <dialog id="record-dialog" class="record-dialog">
+    <form id="record-form" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow" id="dialog-eyebrow">CADASTRO</span><h2 id="dialog-title">Novo registro</h2></div><button type="button" class="icon-button" id="dialog-close" aria-label="Fechar"><i data-lucide="x"></i></button></div>
+      <div id="dialog-fields" class="dialog-fields"></div>
+      <div class="dialog-actions"><button type="button" class="btn btn-ghost" id="dialog-cancel">Cancelar</button><button class="btn btn-primary" id="dialog-save" type="submit">Salvar registro</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
